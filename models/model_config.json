@@ -1,0 +1,65 @@
+{
+    "regression_features": [
+        "day_of_week",
+        "month",
+        "day_of_month",
+        "is_weekend",
+        "holiday_flag",
+        "sales_lag_1",
+        "sales_lag_3",
+        "sales_lag_7",
+        "sales_mean_3",
+        "sales_mean_7",
+        "sales_std_7",
+        "stockout_lag_1",
+        "stockout_mean_7",
+        "discount_lag_1"
+    ],
+    "classification_features": [
+        "day_of_week",
+        "month",
+        "day_of_month",
+        "is_weekend",
+        "holiday_flag",
+        "sales_lag_1",
+        "sales_lag_3",
+        "sales_lag_7",
+        "sales_mean_3",
+        "sales_mean_7",
+        "sales_std_7",
+        "stockout_lag_1",
+        "stockout_mean_7",
+        "discount_lag_1",
+        "stockout_lag_2",
+        "stockout_lag_3",
+        "stockout_lag_7",
+        "stockout_freq_3",
+        "stockout_freq_7",
+        "stockout_std_7",
+        "zero_sales_freq_7"
+    ],
+    "clustering_features": [
+        "avg_sales",
+        "sales_std",
+        "avg_stockout_hours",
+        "stockout_frequency",
+        "avg_discount",
+        "promotion_frequency"
+    ],
+    "stockout_threshold": 0.35,
+    "cluster_names": {
+        "0": "Stockout-Prone Products",
+        "1": "Regular Sellers",
+        "2": "High-Volume Variable Sellers",
+        "3": "Promotion-Intensive Products"
+    },
+    "cluster_recommendations": {
+        "0": "Prioritize inventory monitoring and review restocking schedules.",
+        "1": "Maintain regular restocking and monitor availability.",
+        "2": "Monitor sales forecasts and prepare for sales peaks.",
+        "3": "Review promotional performance and plan future campaigns."
+    },
+    "sklearn_version": "1.6.1",
+    "numpy_version": "2.4.6",
+    "pandas_version": "2.2.3"
+}

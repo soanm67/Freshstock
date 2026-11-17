@@ -1,0 +1,21 @@
+{
+    "regression": {
+        "MAE": 0.379968,
+        "RMSE": 0.625831,
+        "R2": 0.757007,
+        "dummy_improvement": 46.15,
+        "naive_improvement": 6.52
+    },
+    "classification": {
+        "accuracy": 0.624286,
+        "precision": 0.516698,
+        "recall": 0.742081,
+        "F1": 0.609212,
+        "ROC_AUC": 0.70037,
+        "threshold": 0.35
+    },
+    "clustering": {
+        "number_of_clusters": 4,
+        "silhouette_score": 0.348497
+    }
+}
