@@ -1,33 +1,72 @@
----
-title: FreshStock AI
-emoji: ✦
-colorFrom: indigo
-colorTo: blue
-sdk: docker
-app_port: 7860
----
-# FreshStock AI · Midnight Lavender
+# FreshStock AI · Midnight Lavender (Website v1.1)
+
 **Your inventory, reimagined.**
 
-Custom responsive HTML/CSS/JavaScript, locally bundled Plotly.js, FastAPI inference backend. All original model, configuration, data and evaluation files are preserved; no retraining.
+[Live website — Render](https://freshstock-u8ig.onrender.com)  
+[Source code — GitHub](https://github.com/soanm67/Freshstock)
 
-## Windows / VS Code
-Extract ZIP, open the FreshStock_AI folder (containing app.py) in VS Code. Python 3.12 recommended. In PowerShell:
+A historical retail forecasting and inventory decision-support demonstration. Built with a custom HTML/CSS/JavaScript frontend, bundled Plotly.js charts, and a FastAPI backend. It uses the original exported Random Forest models and K-Means segmentation without retraining or changing the trained files.
 
-```powershell
+## Team Glitch
+
+Four members; **planned responsibilities** (add names once agreed):
+
+| Role | Team member |
+| --- | --- |
+| Project Coordinator & Evaluation Lead | Name pending |
+| Data Preparation & Analysis Lead | Name pending |
+| Machine Learning Lead | Name pending |
+| Website Development Lead | Name pending |
+
+The final report and presentation are shared by all members. An initial individual prototype exists; the team review and reproduction are planned for **25 November 2026**. Please avoid claiming team-wide verification until that process is completed.
+
+## Run locally (VS Code, Windows)
+
+Open the folder containing `app.py` in VS Code, then run:
+
+```cmd
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe smoke_test.py
-.\.venv\Scripts\python.exe app.py
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+python smoke_test.py
+python app.py
 ```
 
-Open http://127.0.0.1:8000. Stop with Ctrl+C. No npm or Streamlit required. For macOS/Linux use python3.12 and .venv/bin/python. The recorded Colab versions are preserved; the server enforces the original scikit-learn version by default. If a version fails to install, check Colab package versions rather than silently changing the trained models. Only load trusted joblib files.
+Open http://127.0.0.1:8000. Python 3.12 matches the deployment Docker image. If Python 3.12 isn't available, Python 3.13 may also work with the pinned requirements in your environment. Use the smoke test to verify the exported models. **Only load trusted `.joblib` files.**
 
-## Pages
-Overview, Sales forecasting, Stockout risk, Product segments, Model insights (four tabs), About & data. Choose an available store and product, date, calendar flag; seven preceding observed days are automatically transformed using the original 14 and 21 features. Historical dates from April 4 to June 25, 2024 are retrospective and may be training data; June 26 is the next available date. The dataset contains no live inventory. The holiday flag is loaded from historical observations or can be specified for the next day. The stockout score is uncalibrated. Cluster lookup uses saved K-Means and scaler; PCA positions are the original exported coordinates. The performance page uses saved evaluation and the previously supplied baseline and confusion matrix values; no new holdout evaluation is run.
+## Pages and limitations
 
-## Deployment
-After locally verifying the app and smoke test, create a Hugging Face Docker Space with these files. The supplied Dockerfile listens on 7860. Do not upload `.venv` or `__pycache__`. Public deployment has not been performed. No input payloads are persisted; the hosting service may retain request metadata. Update team credits and AI-use log prior to submission.
+1. **Overview:** historical sales and evaluation metrics, including 46.15% MAE reduction vs Dummy median and 6.52% reduction vs seven-day average.
+2. **Sales forecasting:** next-day normalized recorded sales estimate for a selected historical store–product pair.
+3. **Stockout risk:** uncalibrated classification score compared with an alert threshold of 0.35, not a calibrated probability.
+4. **Product segments:** four K-Means behaviour groups, PCA visualization and historical profiles.
+5. **Model insights:** final test metrics, feature importances, category performance and error analysis.
+6. **About & data:** dataset attribution, methodology, model limitations, and current team/AI-use status.
+
+Historical data cover 28 March–25 June 2024, and independent test data cover 26 June–2 July 2024. The website supports retrospective scenarios and the immediately following day for each stored series; **it does not forecast today or access live inventory**. Recorded sales are normalized rather than units sold, and can be constrained by stockouts. Final supervised test results apply only to the sampled 400 store-product combinations, not unseen products or stores.
+
+## Deployment — Render
+
+The website is deployed as a **Docker Web Service on Render**:
+
+- Repository: https://github.com/soanm67/Freshstock
+- Branch: `main`
+- Runtime: `Docker`, using the included `Dockerfile`
+- Service: https://freshstock-u8ig.onrender.com
+- Docker listens on port **7860**; local `python app.py` listens on port **8000**.
+- The free Render service may pause when idle. A new GitHub push to `main` normally triggers automatic redeployment if Auto-Deploy is enabled.
+
+Do not commit `.venv`, secrets, or private user data. Prediction choices are processed in memory; the app doesn't save request payloads, although the hosting provider may retain operational request metadata.
+
+## AI assistance and verification
+
+ChatGPT assisted with brainstorming, dataset exploration, Python code, debugging, model interpretation, and website design/development. The initial technical prototype was completed individually. Team reproduction and independent review are **pending the 25 November 2026 checkpoint**; the website and report should be updated only after verification actually occurs.
+
+See [`AI_USE_LOG.md`](AI_USE_LOG.md) for a transparent working log, to be completed by team members as they review the experiments.
 
 ## Data attribution
-FreshRetailNet-50K, Dingdong Inc., CC BY 4.0. https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K · https://arxiv.org/abs/2505.16319. Sampled and transformed subset, student-trained models. ChatGPT assisted in code and design; team should verify and explain all work. Plotly.js is bundled for offline charts under the MIT licence; see the distribution notice in static/plotly.min.js.
+
+- [FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K), Dingdong Inc., CC BY 4.0.
+- [Dataset research paper](https://arxiv.org/abs/2505.16319).
+- [scikit-learn TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html).
+- Plotly.js is bundled in `static/plotly.min.js`, subject to its included licence notice.
