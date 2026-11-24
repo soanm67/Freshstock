@@ -1,4 +1,4 @@
-# FreshStock AI · Midnight Lavender (Website v1.1)
+# FreshStock 
 
 **Your inventory, reimagined.**
 
@@ -8,17 +8,12 @@
 A historical retail forecasting and inventory decision-support demonstration. Built with a custom HTML/CSS/JavaScript frontend, bundled Plotly.js charts, and a FastAPI backend. It uses the original exported Random Forest models and K-Means segmentation without retraining or changing the trained files.
 
 ## Team Glitch
-
-Four members; **planned responsibilities** (add names once agreed):
-
 | Role | Team member |
 | --- | --- |
-| Project Coordinator & Evaluation Lead | Name pending |
-| Data Preparation & Analysis Lead | Name pending |
-| Machine Learning Lead | Name pending |
-| Website Development Lead | Name pending |
-
-The final report and presentation are shared by all members. An initial individual prototype exists; the team review and reproduction are planned for **25 November 2026**. Please avoid claiming team-wide verification until that process is completed.
+| Project Coordinator & Evaluation Lead | Su Thet Mon |
+| Data Preparation & Analysis Lead | Sonam Choki |
+| Machine Learning Lead | Rinchen Wangmo |
+| Website Development Lead | Nang Thawdar Lin |
 
 ## Run locally (VS Code, Windows)
 
@@ -60,7 +55,7 @@ Do not commit `.venv`, secrets, or private user data. Prediction choices are pro
 
 ## AI assistance and verification
 
-ChatGPT assisted with brainstorming, dataset exploration, Python code, debugging, model interpretation, and website design/development. The initial technical prototype was completed individually. Team reproduction and independent review are **pending the 25 November 2026 checkpoint**; the website and report should be updated only after verification actually occurs.
+ChatGPT assisted with brainstorming, dataset exploration, Python code, debugging, model interpretation, and website design/development. 
 
 See [`AI_USE_LOG.md`](AI_USE_LOG.md) for a transparent working log, to be completed by team members as they review the experiments.
 
